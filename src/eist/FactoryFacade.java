@@ -8,26 +8,52 @@ public class FactoryFacade {
     private ShippingClient shippingClient;
 
     //TODO: initialize variables in the constructor. AccessControlList instance should be filled according to Role/Permission table.
-    public FactoryFacade(){
+    public FactoryFacade() {
+        this.ACL = new AccessControlList();
+        this.inventoryClient = new InventoryClient();
+        this.shippingClient = new ShippingClient();
     }
 
     //TODO: implement addProduct method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
-    public String addProduct(String role, int product){
-        return "";
+    public String addProduct(String role, int product) {
+        if (this.ACL.hasAccess(role, "Add")) {
+            inventoryClient.addProduct(product);
+            return inventoryClient.getMessages();
+        } else {
+            return "This role has no access";
+        }
     }
 
     //TODO: implement sellProduct method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
-    public String sellProduct(String role, String shippingAddress, int product){return "";}
+    public String sellProduct(String role, String shippingAddress, int product) {
+        if (this.ACL.hasAccess(role, "Sell")) {
+            shippingClient.shippingRecord();
+            shippingClient.makeShipping(shippingAddress);
+            inventoryClient.removeProduct(product);
+            return inventoryClient.getMessages();
+        } else {
+            return "This role has no access";
+        }
+    }
 
     //TODO: implement checkProduct method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
-    public String checkProduct(String role){
-        return "";
+    public String checkProduct(String role) {
+        if (this.ACL.hasAccess(role, "Check")) {
+            inventoryClient.checkProduct();
+            return inventoryClient.getMessages();
+        } else {
+            return "This role has no access";
+        }
     }
 
     //TODO: implement shippingRecord method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
     //TODO: be aware that only people who have "Sell" permission can access to the shippingRecords.
-    public String shippingRecord(String role){
-        return "";
+    public String shippingRecord(String role) {
+        if (this.ACL.hasAccess(role, "Sell")) {
+            shippingClient.shippingRecord();
+            return shippingClient.getMessages();
+        }
+        return "This role has no access";
     }
 
     public AccessControlList getACL() {
