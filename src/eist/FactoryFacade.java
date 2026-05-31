@@ -36,7 +36,6 @@ public class FactoryFacade {
     //TODO: implement sellProduct method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
     public String sellProduct(String role, String shippingAddress, int product) {
         if (this.ACL.hasAccess(role, "Sell")) {
-            shippingClient.shippingRecord();
             shippingClient.makeShipping(shippingAddress);
             inventoryClient.removeProduct(product);
             return inventoryClient.getMessages();
