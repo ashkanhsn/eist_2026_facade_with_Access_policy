@@ -12,6 +12,15 @@ public class FactoryFacade {
         this.ACL = new AccessControlList();
         this.inventoryClient = new InventoryClient();
         this.shippingClient = new ShippingClient();
+
+        ACL.grantAccess("SalesManager", "Add");
+        ACL.grantAccess("SalesManager", "Sell");
+        ACL.grantAccess("SalesManager", "Check");
+
+        ACL.grantAccess("SalesIntern", "Check");
+        ACL.grantAccess("SalesIntern", "Add");
+
+        ACL.grantAccess("MarketingManager", "Check");
     }
 
     //TODO: implement addProduct method with calling necessary methods from InventoryClient and/or ShippingClient. Do permission checks and follow return message if permission fails.
