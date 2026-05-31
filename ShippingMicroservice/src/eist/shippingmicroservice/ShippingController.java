@@ -12,11 +12,14 @@ public class ShippingController {
     List<String> shippingList = new ArrayList<>();
 
     //TODO: check correct mapping type and end point from ShippingClient to fill mapping information. Then add the given input parameter to the shippingList instance and return necessary messages.
-    public String makeShipping(@RequestParam String shipping){
-        return "";
+    public String makeShipping(@RequestParam String shipping) {
+        shippingList.add(shipping);
+        return "Shipping is added to records";
     }
 
     //TODO: check correct mapping type and end point from ShippingClient to fill mapping information. Then return shippingList instance instead of wrongList.
-    public List<String> shippingRecord(){List<String> wrongList = new ArrayList<>(); return wrongList;}
+    public List<String> shippingRecord() {
+        return shippingList;
+    }
 
 }
