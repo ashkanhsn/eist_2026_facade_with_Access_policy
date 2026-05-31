@@ -1,9 +1,6 @@
 package eist;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class AccessControlList {
     private Map<String, Set<String>> accessControlMap;
@@ -15,6 +12,23 @@ public class AccessControlList {
 
     //TODO: fill accessControlMap instance with the given user and permission information.
     public void grantAccess(String user, String permission) {
+        Set<String> permissions = new HashSet<>();
+        if (user.equals("SalesManager")){
+            if (permission.equals("Add") || permission.equals("Sell") || permission.equals("Check")){
+                permissions.add(permission);
+                accessControlMap.putIfAbsent(user, permissions);
+            }
+        } else if (user.equals("SalesIntern")) {
+            if (permission.equals("Add") || permission.equals("Check")){
+                permissions.add(permission);
+                accessControlMap.putIfAbsent(user, permissions);
+            }
+        } else if (user.equals("MarketingManager")) {
+            if (permission.equals("Check")){
+                permissions.add(permission);
+                accessControlMap.putIfAbsent(user, permissions);
+            }
+        }
     }
 
     //TODO: check if accessControlMap instance has given user and permission. Return result in a boolean.
