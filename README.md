@@ -4,7 +4,8 @@
 
 As a fresh graduate, you are hired by an old beer factory to perform some digitalization on their inventory and shipping system. The boss of the factory informed you that accessing the inventory and shipping should happen with necessary permissions. Since you should have built the system as soon as possible, initially you are given the below table for these permissions.
 
-![ACLTable.png](/api/files/markdown/Markdown_2023-05-22T12-47-51-265_952ab22d.png)
+<img width="677" height="112" alt="Screenshot 2026-07-08 at 14 10 08" src="https://github.com/user-attachments/assets/1a1b4898-fcd0-4546-bc99-bbc456c36be0" />
+
 
 From the table, you should implement each role and permissions with their exact match. 
 
